@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kuku Kazino</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(178, 75, 255, 0.36) 0%, rgba(76, 22, 138, 0.18) 38%, rgba(11, 7, 24, 1) 78%),
+        linear-gradient(180deg, #16092b 0%, #0b0718 100%);
+      padding: 14px 14px 36px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      position: relative;
+    }
+
+    /* Üst panel */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(24, 12, 46, 0.85);
+      border: 1px solid rgba(255, 204, 77, 0.28);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+      margin-bottom: 14px;
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #ffd966;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .brand-small {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .wallet {
+      background: linear-gradient(145deg, rgba(255, 200, 55, 0.18), rgba(145, 55, 255, 0.16));
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      border-radius: 14px;
+      padding: 7px 12px;
+      text-align: right;
+    }
+
+    .wallet-label {
+      font-size: 10px;
+      color: #d6c7ff;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .wallet-amount {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffe066;
+      text-shadow: 0 0 12px rgba(255, 196, 30, 0.45);
+    }
+
+    /* Banner üslubunda əsas kart */
+    .banner-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px 16px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(226, 78, 255, 0.34), transparent 62%),
+        radial-gradient(circle at 15% 80%, rgba(45, 212, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 165, 0, 0.2), transparent 45%),
+        linear-gradient(160deg, #270e49 0%, #140929 55%, #0d071b 100%);
+      border: 1.5px solid rgba(255, 198, 70, 0.38);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(168, 56, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .banner-suits {
+      font-size: 13px;
+      letter-spacing: 6px;
+      color: rgba(255, 224, 130, 0.78);
+      margin-bottom: 6px;
+    }
+
+    .kuku-title {
+      font-size: 34px;
+      line-height: 0.98;
+      font-weight: 950;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff5b8 0%, #ffd24c 42%, #ff8c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 18px rgba(255, 153, 0, 0.45));
+    }
+
+    .kazino-title {
+      font-size: 32px;
+      line-height: 1.02;
+      font-weight: 950;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      background: linear-gradient(180deg, #ffe985 0%, #ffb703 48%, #e85d04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 20px rgba(255, 120, 0, 0.5));
+    }
+
+    .mini-game-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #f6e7ff;
+      background: rgba(130, 45, 255, 0.28);
+      border: 1px solid rgba(226, 136, 255, 0.45);
+    }
+
+    .banner-sub {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #dfd4f7;
+    }
+
+    /* Oyun rejimləri tabları */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      padding: 12px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(22, 13, 41, 0.85);
+      color: #cfc3eb;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .mode-tab.active {
+      color: #180c24;
+      background: linear-gradient(135deg, #ffe066, #ff9f1c);
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(255, 165, 20, 0.35);
+    }
+
+    /* Əsas oyun qutusu */
+    .game-box {
+      background: rgba(20, 11, 38, 0.9);
+      border: 1px solid rgba(205, 120, 255, 0.24);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #d8cbf5;
+      margin-bottom: 9px;
+    }
+
+    .section-head span:last-child {
+      color: #ffd65c;
+    }
+
+    /* Mərc düymələri */
+    .bet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .bet-chip {
+      padding: 10px 4px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 210, 80, 0.22);
+      background: #1a0f30;
+      color: #efe8ff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .bet-chip.active {
+      background: linear-gradient(135deg, #ffd447, #ff8800);
+      color: #170b21;
+      border-color: transparent;
+    }
+
+    /* Zər sahəsi */
+    .dice-arena {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 14px 0 16px;
+    }
+
+    .die-cube {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #ffffff 0%, #ede4ff 100%);
+      color: #1a0e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 950;
+      border: 2px solid rgba(255, 210, 90, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(177, 78, 255, 0.28);
+    }
+
+    /* Böyük / Kiçik seçim */
+    .pick-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pick-btn {
+      padding: 12px 10px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #22133e;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pick-btn.active {
+      background: rgba(255, 196, 40, 0.16);
+      border-color: #ffd447;
+      color: #ffe680;
+      box-shadow: 0 0 14px rgba(255, 196, 40, 0.22);
+    }
+
+    /* Slot sahəsi */
+    .slot-machine {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 14px 10px 16px;
+      background: #100821;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 195, 65, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .reel {
+      height: 76px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #271547 0%, #170c2c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Əsas hərəkət düyməsi */
+    .spin-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #ffe066 0%, #ff9f1c 52%, #ff6b00 100%);
+      color: #160a22;
+      font-size: 16px;
+      font-weight: 950;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 136, 0, 0.38);
+    }
+
+    .spin-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Nəticə mesajı */
+    .result-box {
+      margin-top: 12px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 13px;
+      color: #e6ddf9;
+    }
+
+    .win-text {
+      color: #69f0ae;
+      font-weight: 800;
+    }
+
+    .lose-text {
+      color: #ff8a80;
+      font-weight: 800;
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: #c8bce6;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Üst panel -->
+    <div class="top-bar">
+      <div>
+        <div class="mini-tag">Telegram Mini App</div>
+        <div class="brand-small">KUKU CLUB</div>
+      </div>
+      <div class="wallet">
+        <div class="wallet-label">Balans</div>
+        <div class="wallet-amount" id="balance">1000</div>
+      </div>
+    </div>
+
+    <!-- Banner üslublu başlıq -->
+    <div class="banner-card">
+      <div class="banner-suits">♠ ♥ ♦ ♣</div>
+      <div class="kuku-title">KUKU</div>
+      <div class="kazino-title">KAZINO</div>
+      <div class="mini-game-pill">MINI GAME • DEMO</div>
+      <div class="banner-sub">Virtual xallarla zər və slot oyna — tam əyləncə rejimi.</div>
+    </div>
+
+    <!-- Oyun seçimi -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabDice" onclick="switchMode('dice')">🎲 Zər (2x)</button>
+      <button class="mode-tab" id="tabSlot" onclick="switchMode('slot')">🎰 Slot (3x / 7x)</button>
+    </div>
+
+    <!-- Oyun paneli -->
+    <div class="game-box">
+      <div class="section-head">
+        <span>Mərc miqdarı</span>
+        <span id="betDisplay">100 xal</span>
+      </div>
+      <div class="bet-grid">
+        <button class="bet-chip" onclick="selectBet(50, this)">50</button>
+        <button class="bet-chip active" onclick="selectBet(100, this)">100</button>
+        <button class="bet-chip" onclick="selectBet(250, this)">250</button>
+        <button class="bet-chip" onclick="selectBet(500, this)">500</button>
+      </div>
+
+      <!-- Zər oyunu -->
+      <div id="diceView">
+        <div class="pick-row">
+          <button class="pick-btn active" id="pickHigh" onclick="selectPick('high')">⬆️ BÖYÜK (7–12)</button>
+          <button class="pick-btn" id="pickLow" onclick="selectPick('low')">⬇️ KİÇİK (2–6)</button>
+        </div>
+
+        <div class="dice-arena">
+          <div class="die-cube" id="cube1">🎲</div>
+          <div class="die-cube" id="cube2">🎲</div>
+        </div>
+
+        <button class="spin-btn" onclick="playDice()">ZƏR AT</button>
+      </div>
+
+      <!-- Slot oyunu -->
+      <div id="slotView" class="hidden">
+        <div class="slot-machine">
+          <div class="reel" id="r1">🍒</div>
+          <div class="reel" id="r2">💎</div>
+          <div class="reel" id="r3">7️⃣</div>
+        </div>
+
+        <button class="spin-btn" onclick="playSlot()">FIRLAT</button>
+      </div>
+
+      <div class="result-box" id="resultBox">Seçimini et və oyuna başla.</div>
+    </div>
+
+    <button class="reset-btn" onclick="resetWallet()">Balansı 1000 Xala Yenilə</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    let balance = 1000;
+    let bet = 100;
+    let mode = 'dice';
+    let pick = 'high';
+    let busy = false;
+
+    const symbols = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
+
+    function refreshUI() {
+      document.getElementById('balance').textContent = balance;
+      document.getElementById('betDisplay').textContent = bet + ' xal';
+    }
+
+    function switchMode(newMode) {
+      if (busy) return;
+      mode = newMode;
+      document.getElementById('tabDice').classList.toggle('active', mode === 'dice');
+      document.getElementById('tabSlot').classList.toggle('active', mode === 'slot');
+      document.getElementById('diceView').classList.toggle('hidden', mode !== 'dice');
+      document.getElementById('slotView').classList.toggle('hidden', mode !== 'slot');
+      document.getElementById('resultBox').textContent =
+        mode === 'dice'
+          ? 'BÖYÜK və ya KİÇİK seçib ZƏR AT düyməsinə bas.'
+          : '3 eyni simvol düşsə udursan (7️⃣ = 7x, digərləri = 3x).';
+    }
+
+    function selectPick(newPick) {
+      if (busy) return;
+      pick = newPick;
+      document.getElementById('pickHigh').classList.toggle('active', pick === 'high');
+      document.getElementById('pickLow').classList.toggle('active', pick === 'low');
+    }
+
+    function selectBet(newBet, btnEl) {
+      if (busy) return;
+      bet = newBet;
+      document.querySelectorAll('.bet-chip').forEach(el => el.classList.remove('active'));
+      btnEl.classList.add('active');
+      refreshUI();
+    }
+
+    function canAfford() {
+      if (balance < bet) {
+        document.getElementById('resultBox').innerHTML =
+          '<span class="lose-text">Balans kifayət etmir! Mərci azalt və ya balansı yenilə.</span>';
+        return false;
+      }
+      return true;
+    }
+
+    function playDice() {
+      if (busy || !canAfford()) return;
+      busy = true;
+      balance -= bet;
+      refreshUI();
+
+      const c1 = document.getElementById('cube1');
+      const c2 = document.getElementById('cube2');
+      const box = document.getElementById('resultBox');
+      box.textContent = 'Zərlər fırlanır...';
+
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        c1.textContent = Math.floor(Math.random() * 6) + 1;
+        c2.textContent = Math.floor(Math.random() * 6) + 1;
+
+        if (step >= 10) {
+          clearInterval(timer);
+          const v1 = Math.floor(Math.random() * 6) + 1;
+          const v2 = Math.floor(Math.random() * 6) + 1;
+          const total = v1 + v2;
+          c1.textContent = v1;
+          c2.textContent = v2;
+
+          const isHigh = total >= 7;
+          const win = (pick === 'high' && isHigh) || (pick === 'low' && !isHigh);
+
+          if (win) {
+            const reward = bet * 2;
+            balance += reward;
+            box.innerHTML = `<span class="win-text">Cəm ${total} (${v1}+${v2}) — Qazandın! +${reward} xal</span>`;
+          } else {
+            box.innerHTML = `<span class="lose-text">Cəm ${total} (${v1}+${v2}) — Uduzdun (-${bet} xal)</span>`;
+          }
+
+          refreshUI();
+          busy = false;
+        }
+      }, 75);
+    }
+
+    function playSlot() {
+      if (busy || !canAfford()) return;
+      busy = true;
+      balance -= bet;
+      refreshUI();
+
+      const r1 = document.getElementById('r1');
+      const r2 = document.getElementById('r2');
+      const r3 = document.getElementById('r3');
+      const box = document.getElementById('resultBox');
+      box.textContent = 'Barabanlar fırlanır...';
+
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        r1.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        r2.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        r3.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        if (step >= 12) {
+          clearInterval(timer);
+          const f1 = symbols[Math.floor(Math.random() * symbols.length)];
+          const f2 = symbols[Math.floor(Math.random() * symbols.length)];
+          const f3 = symbols[Math.floor(Math.random() * symbols.length)];
+          r1.textContent = f1;
+          r2.textContent = f2;
+          r3.textContent = f3;
+
+          if (f1 === f2 && f2 === f3) {
+            const mult = f1 === '7️⃣' ? 7 : 3;
+            const reward = bet * mult;
+            balance += reward;
+            box.innerHTML = `<span class="win-text">${f1} ${f2} ${f3} — ${mult}x Uduş! +${reward} xal</span>`;
+          } else {
+            box.innerHTML = `<span class="lose-text">${f1} ${f2} ${f3} — Bu dəfə düşmədi (-${bet} xal)</span>`;
+          }
+
+          refreshUI();
+          busy = false;
+        }
+      }, 75);
+    }
+
+    function resetWallet() {
+      if (busy) return;
+      balance = 1000;
+      refreshUI();
+      document.getElementById('resultBox').textContent = 'Balans 1000 xala yeniləndi.';
+    }
+
+    refreshUI();
+  </script>
+</body>
+</html>
