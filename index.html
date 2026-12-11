@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KUKU KAZINO — Access</title>
+  <title>Kuku Kazino — Access</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -19,9 +19,22 @@
       background: radial-gradient(circle at top, #27103f 0%, #0d0816 70%);
       color: #fff;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 16px;
+    }
+
+    /* YUXARI BAŞLIQ */
+    .top-header-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd54f;
+      text-shadow: 0 2px 14px rgba(255, 213, 79, 0.45);
+      margin-bottom: 18px;
+      text-align: center;
     }
 
     /* LOCK SCREEN (Retro Metallic Keypad) */
@@ -164,6 +177,42 @@
       80% { transform: translateX(6px); }
     }
 
+    /* AŞAĞI FOOTER VƏ DƏSTƏK DÜYMƏSİ */
+    .bottom-footer {
+      margin-top: 20px;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2aabee, #229ed9);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(34, 158, 217, 0.35);
+      margin-bottom: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .support-btn:active {
+      transform: scale(0.97);
+    }
+
+    .copyright-text {
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
     /* CASINO APP */
     #casino-app {
       display: none;
@@ -248,6 +297,9 @@
 </head>
 <body>
 
+  <!-- YUXARI BAŞLIQ -->
+  <div class="top-header-title" id="header-title">Kuku kazino</div>
+
   <!-- 14-DIGIT ACCESS SCREEN -->
   <div id="lock-screen">
     <div class="lcd-bezel">
@@ -294,11 +346,23 @@
     </div>
   </div>
 
+  <!-- AŞAĞI HİSSƏ: DƏSTƏK VƏ MÜƏLLİF HÜQUQU -->
+  <div class="bottom-footer">
+    <button class="support-btn" onclick="openSupport()">
+      ✈️ Dəstək xidməti (Telegram)
+    </button>
+    <div class="copyright-text">
+      © 2019 - 2026, Bütün hüquqlar qorunur və qanunla mühafizə edilir.
+    </div>
+  </div>
+
   <script>
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
     }
+
+    const SUPPORT_USERNAME = "YeganaMaharramova";
 
     const CORRECT_CODE = "65788392120967"; // 65-78-83-92-12-09-67
     let entered = "";
@@ -308,6 +372,16 @@
     const statusEl = document.getElementById("status-msg");
     const lockScreen = document.getElementById("lock-screen");
     const casinoApp = document.getElementById("casino-app");
+    const headerTitle = document.getElementById("header-title");
+
+    function openSupport() {
+      const url = `https://t.me/${SUPPORT_USERNAME}`;
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
 
     function renderSlots() {
       let html = "";
@@ -355,6 +429,7 @@
         statusEl.textContent = "Kod təsdiqləndi!";
         setTimeout(() => {
           lockScreen.style.display = "none";
+          headerTitle.style.display = "none";
           casinoApp.style.display = "block";
         }, 350);
       } else {
