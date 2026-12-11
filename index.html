@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kuku Kazino — Access</title>
+  <title>Kuku Kazino — Mega Lucky 243</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -16,8 +16,20 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #27103f 0%, #0d0816 70%);
+      background: #0a0304;
       color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ================= 1. GİRİŞ PAROL EKRANI ================= */
+    #auth-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #27103f 0%, #0d0816 70%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -25,7 +37,6 @@
       padding: 16px;
     }
 
-    /* YUXARI BAŞLIQ */
     .top-header-title {
       font-size: 28px;
       font-weight: 900;
@@ -37,7 +48,6 @@
       text-align: center;
     }
 
-    /* LOCK SCREEN (Retro Metallic Keypad) */
     #lock-screen {
       width: 100%;
       max-width: 360px;
@@ -68,7 +78,6 @@
       pointer-events: none;
     }
 
-    /* KUKU KAZINO DİZAYNLI PAROL ETİKETİ */
     .casino-code-label {
       display: flex;
       align-items: center;
@@ -79,7 +88,6 @@
       border-radius: 8px;
       background: linear-gradient(90deg, rgba(66, 17, 112, 0.9), rgba(28, 10, 48, 0.95));
       border: 1px solid rgba(255, 213, 79, 0.65);
-      box-shadow: 0 0 12px rgba(255, 213, 79, 0.22);
     }
 
     .casino-code-badge {
@@ -88,16 +96,12 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #ffd54f;
-      text-shadow: 0 0 8px rgba(255, 213, 79, 0.55);
-      white-space: nowrap;
     }
 
     .casino-code-sub {
       font-size: 11px;
       font-weight: 700;
       color: #f3d9ff;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
     }
 
     .code-slots {
@@ -121,21 +125,9 @@
       border: 1px solid rgba(70, 240, 70, 0.18);
     }
 
-    .digit-box {
-      width: 9px;
-      text-align: center;
-    }
-
-    .digit-box.empty {
-      color: rgba(70, 240, 70, 0.22);
-      text-shadow: none;
-    }
-
-    .dash {
-      color: rgba(70, 240, 70, 0.45);
-      font-weight: 700;
-      font-size: 12px;
-    }
+    .digit-box { width: 9px; text-align: center; }
+    .digit-box.empty { color: rgba(70, 240, 70, 0.22); text-shadow: none; }
+    .dash { color: rgba(70, 240, 70, 0.45); font-weight: 700; font-size: 12px; }
 
     .status-msg {
       min-height: 20px;
@@ -169,29 +161,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.07s ease;
     }
 
-    .key-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #2b3038, 0 3px 5px rgba(0, 0, 0, 0.4);
-    }
+    .key-btn:active { transform: translateY(3px); }
+    .key-back { color: #b91c1c; }
+    .key-ok { color: #15803d; font-size: 19px; }
 
-    .key-back {
-      color: #b91c1c;
-      font-size: 24px;
-    }
-
-    .key-ok {
-      color: #15803d;
-      font-size: 19px;
-      letter-spacing: 0.5px;
-    }
-
-    .shake {
-      animation: shakeAnim 0.35s ease;
-    }
-
+    .shake { animation: shakeAnim 0.35s ease; }
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
@@ -200,7 +176,6 @@
       80% { transform: translateX(6px); }
     }
 
-    /* AŞAĞI FOOTER VƏ WHATSAPP DƏSTƏK DÜYMƏSİ */
     .bottom-footer {
       margin-top: 20px;
       text-align: center;
@@ -215,7 +190,6 @@
       gap: 8px;
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: #fff;
-      text-decoration: none;
       font-weight: 700;
       font-size: 14px;
       padding: 10px 18px;
@@ -226,159 +200,533 @@
       cursor: pointer;
     }
 
-    .support-btn:active {
-      transform: scale(0.97);
-    }
-
     .copyright-text {
       font-size: 11px;
       line-height: 1.45;
       color: rgba(255, 255, 255, 0.55);
     }
 
-    /* CASINO APP */
-    #casino-app {
+    /* ================= 2. MEGA LUCKY 243 SLOT EKRANI ================= */
+    #slot-game {
       display: none;
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(160deg, #1d0c30 0%, #12081f 100%);
-      border: 1px solid rgba(255, 215, 100, 0.35);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      max-width: 430px;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #4a0a0e 0%, #1c0406 60%, #090102 100%);
+      padding: 6px 8px 14px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
     }
 
-    .top-bar {
+    .top-clock {
+      text-align: right;
+      font-size: 11px;
+      color: #d4c4b8;
+      padding-right: 4px;
+      margin-bottom: 3px;
+    }
+
+    /* Ödəniş Cədvəli (2x3) */
+    .paytable-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .pay-card {
+      background: linear-gradient(180deg, rgba(58, 12, 14, 0.85), rgba(26, 4, 6, 0.92));
+      border: 1px solid #8c5a2b;
+      border-radius: 8px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .pay-icon {
+      font-size: 28px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pay-icon.dual {
+      font-size: 19px;
+      line-height: 1.05;
+    }
+
+    .pay-icon.seven-num {
+      font-weight: 900;
+      font-size: 30px;
+      color: #ff2a2a;
+      -webkit-text-stroke: 1.5px #ffd700;
+      text-shadow: 0 2px 4px #000;
+    }
+
+    .pay-rows {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      width: 58%;
+    }
+
+    .pay-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
     }
 
-    .brand {
+    .pay-row span:first-child { color: #e8d5b7; }
+    .pay-row span:last-child { color: #ffcc4d; }
+
+    /* MEGA / LOGO / MINI Başlığı */
+    .jackpot-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin: 4px 0 6px;
+    }
+
+    .jp-box {
+      flex: 1;
+      background: linear-gradient(180deg, #1b0507, #0a0102);
+      border: 1.5px solid #d49b35;
+      border-radius: 6px;
+      text-align: center;
+      padding: 2px 4px;
+      position: relative;
+    }
+
+    .jp-title {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffae19;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .jp-title.mini { color: #70c5ff; }
+
+    .jp-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .game-logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 900;
       font-size: 20px;
+      background: linear-gradient(180deg, #fff3a1 0%, #ffb700 50%, #d95300 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95));
+      white-space: nowrap;
+      padding: 0 2px;
+    }
+
+    /* 5x3 Slot Çarxları */
+    .reels-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      background: rgba(15, 2, 4, 0.7);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .reel-col {
+      background: linear-gradient(180deg, #160406 0%, #2b070b 50%, #160406 100%);
+      border: 1.5px solid #9c6a34;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      height: 225px;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    .symbol-cell {
+      height: 70px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      transition: transform 0.15s ease;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.85));
+    }
+
+    .symbol-cell.seven {
+      font-size: 48px;
+      font-weight: 900;
+      color: #ff1e1e;
+      -webkit-text-stroke: 2px #ffd700;
+    }
+
+    .symbol-cell.win-pulse {
+      animation: winPulse 0.55s ease infinite alternate;
+    }
+
+    @keyframes winPulse {
+      from { transform: scale(1); filter: drop-shadow(0 0 4px #ffd700); }
+      to { transform: scale(1.16); filter: drop-shadow(0 0 14px #ffea00); }
+    }
+
+    .reel-spinning .symbol-cell {
+      animation: blurSpin 0.12s linear infinite;
+    }
+
+    @keyframes blurSpin {
+      0% { transform: translateY(-6px); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+      100% { transform: translateY(-6px); opacity: 0.7; }
+    }
+
+    /* Qazanc xəbərdarlıq zolağı */
+    .win-banner {
+      min-height: 22px;
+      text-align: center;
+      font-size: 13px;
       font-weight: 800;
       color: #ffd54f;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
+      margin: 4px 0;
+      text-shadow: 0 0 8px rgba(255, 213, 79, 0.6);
     }
 
-    .balance-box {
-      background: rgba(255, 213, 79, 0.14);
-      border: 1px solid rgba(255, 213, 79, 0.45);
-      color: #ffe082;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
+    /* FREEPLAY & BET Panelləri */
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+    .stat-box {
+      flex: 1;
+      background: rgba(15, 3, 4, 0.9);
+      border: 1.5px solid #962828;
+      border-radius: 8px;
+      padding: 5px 10px;
       text-align: center;
     }
 
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      color: #f3e5f5;
-    }
-
-    .dice-display, .slot-display {
-      font-size: 36px;
-      letter-spacing: 8px;
-      margin: 10px 0;
-      min-height: 46px;
-    }
-
-    .btn-gold {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ffd54f, #ffb300);
-      color: #1a1025;
+    .stat-label {
+      font-size: 11px;
       font-weight: 800;
+      color: #e5d8d8;
+      letter-spacing: 0.8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffd54f;
+      margin-top: 1px;
+    }
+
+    /* Dairəvi İdarəetmə Düymələri */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 8px;
+    }
+
+    .circle-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #0d0405;
+      border: 2px solid #fff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .circle-btn:active { transform: scale(0.93); }
+    .circle-btn.medium { width: 56px; height: 56px; font-size: 22px; }
+    .circle-btn.active-auto { border-color: #ffd54f; color: #ffd54f; box-shadow: 0 0 14px rgba(255, 213, 79, 0.6); }
+
+    .start-btn {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1a0608 55%, #090102 100%);
+      border: 3px solid #fff;
+      color: #fff;
       font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.2), inset 0 0 0 4px #0a0203, inset 0 0 0 6px rgba(255, 255, 255, 0.85);
+    }
+
+    .start-btn:active { transform: scale(0.95); }
+
+    /* Aşağı Sürətli Mərc Zolağı */
+    .quick-bet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: rgba(12, 2, 3, 0.9);
+      border: 1px solid #4a1919;
+      border-radius: 999px;
+      padding: 4px 6px;
+    }
+
+    .nav-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      background: #140405;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-bets-list {
+      display: flex;
+      flex: 1;
+      justify-content: space-around;
+      gap: 4px;
+    }
+
+    .q-bet-btn {
+      flex: 1;
+      height: 32px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(55, 14, 16, 0.7);
+      color: #f0e6e6;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .btn-gold:active {
-      transform: scale(0.98);
+    .q-bet-btn.selected {
+      background: #9e231b;
+      color: #fff;
+      box-shadow: 0 0 8px rgba(220, 50, 40, 0.6);
     }
 
-    .game-msg {
-      margin-top: 8px;
-      font-size: 13px;
-      min-height: 18px;
+    /* GAME BETS MODAL (2-ci şəkildəki menyu) */
+    #bet-modal {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 30;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .bet-modal-box {
+      width: 100%;
+      background: rgba(14, 3, 4, 0.96);
+      border: 1.5px solid #d8d8d8;
+      border-radius: 12px;
+      padding: 10px 10px 12px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95);
+    }
+
+    .bet-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .bet-modal-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fff;
+      margin: 0 auto;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
       color: #ffd54f;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .bet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .grid-bet-btn {
+      height: 38px;
+      border-radius: 7px;
+      border: 1.5px solid #dcdcdc;
+      background: #230709;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .grid-bet-btn.selected {
+      background: #9e231b;
+      border-color: #fff;
+    }
+
+    .bet-limits-note {
+      text-align: center;
+      font-size: 10px;
+      color: #9e8a8a;
+      margin-top: 8px;
+      letter-spacing: 0.6px;
     }
   </style>
 </head>
 <body>
 
-  <!-- YUXARI BAŞLIQ -->
-  <div class="top-header-title" id="header-title">Kuku kazino</div>
+  <!-- 1. GİRİŞ PAROLU VƏ WHATSAPP DƏSTƏK -->
+  <div id="auth-wrapper">
+    <div class="top-header-title">Kuku kazino</div>
 
-  <!-- 14-DIGIT ACCESS SCREEN -->
-  <div id="lock-screen">
-    <div class="lcd-bezel">
-      <div class="casino-code-label">
-        <span class="casino-code-badge">👑 Kuku Kazino</span>
-        <span class="casino-code-sub">Giriş parolu</span>
+    <div id="lock-screen">
+      <div class="lcd-bezel">
+        <div class="casino-code-label">
+          <span class="casino-code-badge">👑 Kuku Kazino</span>
+          <span class="casino-code-sub">Giriş parolu</span>
+        </div>
+        <div class="code-slots" id="code-slots"></div>
+        <div class="status-msg" id="status-msg"></div>
       </div>
-      <div class="code-slots" id="code-slots"></div>
-      <div class="status-msg" id="status-msg"></div>
+
+      <div class="keypad-frame">
+        <button class="key-btn" onclick="pressDigit('1')">1</button>
+        <button class="key-btn" onclick="pressDigit('2')">2</button>
+        <button class="key-btn" onclick="pressDigit('3')">3</button>
+        <button class="key-btn" onclick="pressDigit('4')">4</button>
+        <button class="key-btn" onclick="pressDigit('5')">5</button>
+        <button class="key-btn" onclick="pressDigit('6')">6</button>
+        <button class="key-btn" onclick="pressDigit('7')">7</button>
+        <button class="key-btn" onclick="pressDigit('8')">8</button>
+        <button class="key-btn" onclick="pressDigit('9')">9</button>
+        <button class="key-btn key-back" onclick="pressBack()">←</button>
+        <button class="key-btn" onclick="pressDigit('0')">0</button>
+        <button class="key-btn key-ok" onclick="pressOk()">OK</button>
+      </div>
     </div>
 
-    <div class="keypad-frame">
-      <button class="key-btn" onclick="pressDigit('1')">1</button>
-      <button class="key-btn" onclick="pressDigit('2')">2</button>
-      <button class="key-btn" onclick="pressDigit('3')">3</button>
-      <button class="key-btn" onclick="pressDigit('4')">4</button>
-      <button class="key-btn" onclick="pressDigit('5')">5</button>
-      <button class="key-btn" onclick="pressDigit('6')">6</button>
-      <button class="key-btn" onclick="pressDigit('7')">7</button>
-      <button class="key-btn" onclick="pressDigit('8')">8</button>
-      <button class="key-btn" onclick="pressDigit('9')">9</button>
-      <button class="key-btn key-back" onclick="pressBack()">←</button>
-      <button class="key-btn" onclick="pressDigit('0')">0</button>
-      <button class="key-btn key-ok" onclick="pressOk()">OK</button>
-    </div>
-  </div>
-
-  <!-- KUKU KAZINO MAIN SCREEN -->
-  <div id="casino-app">
-    <div class="top-bar">
-      <div class="brand">👑 KUKU KAZINO</div>
-      <div class="balance-box" id="balance">1000 XAL</div>
-    </div>
-
-    <div class="card">
-      <h3>🎲 Zər Oyunu (Mərc: 100 XAL)</h3>
-      <div class="dice-display" id="dice-display">🎲 🎲</div>
-      <button class="btn-gold" onclick="playDice()">Zər At</button>
-      <div class="game-msg" id="dice-msg"></div>
-    </div>
-
-    <div class="card">
-      <h3>🎰 Slot Oyunu (Mərc: 150 XAL)</h3>
-      <div class="slot-display" id="slot-display">🍒 🍋 🔔</div>
-      <button class="btn-gold" onclick="playSlot()">Fırlat</button>
-      <div class="game-msg" id="slot-msg"></div>
+    <div class="bottom-footer">
+      <button class="support-btn" onclick="openSupport()">
+        💬 Dəstək xidməti (WhatsApp)
+      </button>
+      <div class="copyright-text">
+        © 2019 - 2026, Bütün hüquqlar qorunur və qanunla mühafizə edilir.
+      </div>
     </div>
   </div>
 
-  <!-- AŞAĞI HİSSƏ: WHATSAPP DƏSTƏK VƏ MÜƏLLİF HÜQUQU -->
-  <div class="bottom-footer">
-    <button class="support-btn" onclick="openSupport()">
-      💬 Dəstək xidməti (WhatsApp)
-    </button>
-    <div class="copyright-text">
-      © 2019 - 2026, Bütün hüquqlar qorunur və qanunla mühafizə edilir.
+  <!-- 2. MEGA LUCKY 243 SLOT OYUNU -->
+  <div id="slot-game">
+    <div>
+      <div class="top-clock" id="live-clock">15:05</div>
+
+      <!-- Yuxarı Ödəniş Cədvəli -->
+      <div class="paytable-grid" id="paytable-grid"></div>
+
+      <!-- MEGA / Mega Lucky 243 / MINI -->
+      <div class="jackpot-banner">
+        <div class="jp-box">
+          <div class="jp-title">MEGA</div>
+          <div class="jp-val" id="mega-val">1000</div>
+        </div>
+        <div class="game-logo">Mega Lucky 243</div>
+        <div class="jp-box">
+          <div class="jp-title mini">MINI</div>
+          <div class="jp-val" id="mini-val">100</div>
+        </div>
+      </div>
+
+      <!-- 5x3 Çarxlar -->
+      <div class="reels-wrapper" id="reels-wrapper">
+        <div class="reel-col" id="reel-0"></div>
+        <div class="reel-col" id="reel-1"></div>
+        <div class="reel-col" id="reel-2"></div>
+        <div class="reel-col" id="reel-3"></div>
+        <div class="reel-col" id="reel-4"></div>
+      </div>
+
+      <div class="win-banner" id="win-banner">KUKU KAZINO — UĞURLAR!</div>
+    </div>
+
+    <div>
+      <!-- FREEPLAY & BET -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">FREEPLAY</div>
+          <div class="stat-value" id="balance-val">10000</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">BET</div>
+          <div class="stat-value" id="bet-val">1</div>
+        </div>
+      </div>
+
+      <!-- Dairəvi Düymələr -->
+      <div class="controls-row">
+        <button class="circle-btn" title="Girişə qayıt" onclick="backToLock()">🏠</button>
+        <button class="circle-btn medium" id="auto-btn" title="Avto fırlat" onclick="toggleAuto()">A</button>
+        <button class="start-btn" id="start-btn" onclick="spinReels()">START</button>
+        <button class="circle-btn medium" title="Mərc cədvəli" onclick="openBetModal()">🪙</button>
+        <button class="circle-btn" title="Dəstək" onclick="openSupport()">☰</button>
+      </div>
+
+      <!-- Aşağı Mərc Seçimi -->
+      <div class="quick-bet-bar">
+        <button class="nav-arrow" onclick="shiftQuickBets(-1)">◀</button>
+        <div class="quick-bets-list" id="quick-bets-list"></div>
+        <button class="nav-arrow" onclick="shiftQuickBets(1)">▶</button>
+      </div>
+    </div>
+
+    <!-- GAME BETS POPUP (2-ci şəkildəki) -->
+    <div id="bet-modal" onclick="closeBetModal(event)">
+      <div class="bet-modal-box" onclick="event.stopPropagation()">
+        <div class="bet-modal-header">
+          <div class="bet-modal-title">GAME BETS</div>
+          <button class="close-modal" onclick="closeBetModal()">✕</button>
+        </div>
+        <div class="bet-grid" id="bet-grid"></div>
+        <div class="bet-limits-note">MIN. BET 1 - MAX. BET 1000</div>
+      </div>
     </div>
   </div>
 
@@ -388,18 +736,15 @@
       window.Telegram.WebApp.expand();
     }
 
+    /* --- GİRİŞ PAROLU VƏ WHATSAPP --- */
     const WHATSAPP_NUMBER = "66640899136";
     const WHATSAPP_TEXT = encodeURIComponent("Salam, Kuku Kazino dəstək xidməti ilə əlaqə saxlayıram.");
+    const CORRECT_CODE = "65788392120967";
 
-    const CORRECT_CODE = "65788392120967"; // 65-78-83-92-12-09-67
     let entered = "";
-    let balance = 1000;
-
     const slotsEl = document.getElementById("code-slots");
     const statusEl = document.getElementById("status-msg");
     const lockScreen = document.getElementById("lock-screen");
-    const casinoApp = document.getElementById("casino-app");
-    const headerTitle = document.getElementById("header-title");
 
     function openSupport() {
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
@@ -421,9 +766,7 @@
           html += `<span class="digit-box ${hasVal ? "" : "empty"}">${char}</span>`;
         }
         html += `</span>`;
-        if (pair < 6) {
-          html += `<span class="dash">-</span>`;
-        }
+        if (pair < 6) html += `<span class="dash">-</span>`;
       }
       slotsEl.innerHTML = html;
     }
@@ -450,15 +793,13 @@
         triggerShake();
         return;
       }
-
       if (entered === CORRECT_CODE) {
         statusEl.style.color = "#55ff55";
         statusEl.textContent = "Kod təsdiqləndi!";
         setTimeout(() => {
-          lockScreen.style.display = "none";
-          headerTitle.style.display = "none";
-          casinoApp.style.display = "block";
-        }, 350);
+          document.getElementById("auth-wrapper").style.display = "none";
+          document.getElementById("slot-game").style.display = "flex";
+        }, 300);
       } else {
         statusEl.style.color = "#ff6b6b";
         statusEl.textContent = "Xəta: Kod yanlışdır!";
@@ -474,62 +815,242 @@
       lockScreen.classList.add("shake");
     }
 
-    function updateBalance() {
-      document.getElementById("balance").textContent = `${balance} XAL`;
-    }
-
-    function playDice() {
-      const bet = 100;
-      const msg = document.getElementById("dice-msg");
-      if (balance < bet) {
-        msg.textContent = "Balans kifayət etmir!";
-        return;
-      }
-      balance -= bet;
-      const d1 = Math.floor(Math.random() * 6) + 1;
-      const d2 = Math.floor(Math.random() * 6) + 1;
-      const faces = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-      document.getElementById("dice-display").textContent = `${faces[d1]} ${faces[d2]}`;
-
-      if (d1 + d2 >= 8) {
-        const win = 220;
-        balance += win;
-        msg.textContent = `Qazandın! +${win} XAL`;
-      } else {
-        msg.textContent = `Uduzdun! -${bet} XAL`;
-      }
-      updateBalance();
-    }
-
-    function playSlot() {
-      const bet = 150;
-      const msg = document.getElementById("slot-msg");
-      if (balance < bet) {
-        msg.textContent = "Balans kifayət etmir!";
-        return;
-      }
-      balance -= bet;
-      const items = ["🍒", "🍋", "🔔", "💎", "7️⃣"];
-      const s1 = items[Math.floor(Math.random() * items.length)];
-      const s2 = items[Math.floor(Math.random() * items.length)];
-      const s3 = items[Math.floor(Math.random() * items.length)];
-      document.getElementById("slot-display").textContent = `${s1} ${s2} ${s3}`;
-
-      if (s1 === s2 && s2 === s3) {
-        const win = 600;
-        balance += win;
-        msg.textContent = `CEKPOT! +${win} XAL`;
-      } else if (s1 === s2 || s2 === s3 || s1 === s3) {
-        const win = 200;
-        balance += win;
-        msg.textContent = `Uyğunluq! +${win} XAL`;
-      } else {
-        msg.textContent = `Uduzdun! -${bet} XAL`;
-      }
-      updateBalance();
+    function backToLock() {
+      stopAuto();
+      entered = "";
+      statusEl.textContent = "";
+      renderSlots();
+      document.getElementById("slot-game").style.display = "none";
+      document.getElementById("auth-wrapper").style.display = "flex";
     }
 
     renderSlots();
+
+    /* --- MEGA LUCKY 243 SLOT MƏNTİQİ --- */
+    const ALL_BETS = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 800, 1000];
+    let currentBet = 1;
+    let quickOffset = 0;
+    let balance = 10000;
+    let spinning = false;
+    let autoTimer = null;
+
+    const SYMBOLS = [
+      { id: "seven",  icon: "7",  isSeven: true,  p3: 10, p4: 50, p5: 500 },
+      { id: "melon",  icon: "🍉", isSeven: false, p3: 7,  p4: 25, p5: 100 },
+      { id: "grape",  icon: "🍇", isSeven: false, p3: 5,  p4: 10, p5: 20 },
+      { id: "plum",   icon: "🍆", isSeven: false, p3: 3,  p4: 5,  p5: 10 },
+      { id: "orange", icon: "🍊", isSeven: false, p3: 2,  p4: 4,  p5: 8 },
+      { id: "lemon",  icon: "🍋", isSeven: false, p3: 2,  p4: 4,  p5: 8 },
+      { id: "cherry", icon: "🍒", isSeven: false, p3: 1,  p4: 4,  p5: 8 }
+    ];
+
+    // İlkin şəkilə bənzər 5x3 düzülüş
+    let grid = [
+      ["orange", "melon", "lemon"],
+      ["cherry", "plum",  "plum"],
+      ["melon",  "seven", "orange"],
+      ["orange", "orange","orange"],
+      ["orange", "plum",  "plum"]
+    ];
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("live-clock").textContent = `${hh}:${mm}`;
+    }
+    setInterval(updateClock, 10000);
+    updateClock();
+
+    function renderPaytable() {
+      const cards = [
+        { icon: "🍉", isSeven: false, dual: false, vals: [100, 25, 7] },
+        { icon: "7",  isSeven: true,  dual: false, vals: [500, 50, 10] },
+        { icon: "🍇", isSeven: false, dual: false, vals: [20, 10, 5] },
+        { icon: "🍆", isSeven: false, dual: false, vals: [10, 5, 3] },
+        { icon: "🍊<br>🍋", isSeven: false, dual: true, vals: [8, 4, 2] },
+        { icon: "🍒", isSeven: false, dual: false, vals: [8, 4, 1] }
+      ];
+
+      document.getElementById("paytable-grid").innerHTML = cards.map(c => `
+        <div class="pay-card">
+          <div class="pay-icon ${c.isSeven ? "seven-num" : ""} ${c.dual ? "dual" : ""}">${c.icon}</div>
+          <div class="pay-rows">
+            <div class="pay-row"><span>5.</span><span>${c.vals[0] * currentBet}</span></div>
+            <div class="pay-row"><span>4.</span><span>${c.vals[1] * currentBet}</span></div>
+            <div class="pay-row"><span>3.</span><span>${c.vals[2] * currentBet}</span></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("mega-val").textContent = 1000 * currentBet;
+      document.getElementById("mini-val").textContent = 100 * currentBet;
+    }
+
+    function renderReels(winCoords = []) {
+      const winSet = new Set(winCoords.map(([c, r]) => `${c}-${r}`));
+      for (let c = 0; c < 5; c++) {
+        const colEl = document.getElementById(`reel-${c}`);
+        colEl.innerHTML = grid[c].map((symId, r) => {
+          const sym = SYMBOLS.find(s => s.id === symId);
+          const isWin = winSet.has(`${c}-${r}`) ? "win-pulse" : "";
+          const sevenCls = sym.isSeven ? "seven" : "";
+          return `<div class="symbol-cell ${sevenCls} ${isWin}">${sym.icon}</div>`;
+        }).join("");
+      }
+    }
+
+    function renderBetControls() {
+      document.getElementById("bet-val").textContent = currentBet;
+      document.getElementById("balance-val").textContent = balance;
+
+      const slice = ALL_BETS.slice(quickOffset, quickOffset + 5);
+      document.getElementById("quick-bets-list").innerHTML = slice.map(b => `
+        <button class="q-bet-btn ${b === currentBet ? "selected" : ""}" onclick="selectBet(${b})">${b}</button>
+      `).join("");
+
+      document.getElementById("bet-grid").innerHTML = ALL_BETS.map(b => `
+        <button class="grid-bet-btn ${b === currentBet ? "selected" : ""}" onclick="selectBet(${b}, true)">${b}</button>
+      `).join("");
+
+      renderPaytable();
+    }
+
+    function selectBet(val, closeModal = false) {
+      if (spinning) return;
+      currentBet = val;
+      const idx = ALL_BETS.indexOf(val);
+      if (idx !== -1) {
+        quickOffset = Math.max(0, Math.min(ALL_BETS.length - 5, idx - 2));
+      }
+      renderBetControls();
+      if (closeModal) closeBetModal();
+    }
+
+    function shiftQuickBets(dir) {
+      quickOffset = Math.max(0, Math.min(ALL_BETS.length - 5, quickOffset + dir));
+      renderBetControls();
+    }
+
+    function openBetModal() {
+      if (spinning) return;
+      document.getElementById("bet-modal").style.display = "flex";
+    }
+
+    function closeBetModal() {
+      document.getElementById("bet-modal").style.display = "none";
+    }
+
+    function randomSymbolId() {
+      const weights = [
+        "cherry","cherry","cherry",
+        "lemon","lemon","lemon",
+        "orange","orange","orange",
+        "plum","plum",
+        "grape","grape",
+        "melon",
+        "seven"
+      ];
+      return weights[Math.floor(Math.random() * weights.length)];
+    }
+
+    function spinReels() {
+      if (spinning) return;
+      const banner = document.getElementById("win-banner");
+
+      if (balance < currentBet) {
+        banner.textContent = "BALANS KİFAYƏT ETMİR!";
+        stopAuto();
+        return;
+      }
+
+      spinning = true;
+      balance -= currentBet;
+      document.getElementById("balance-val").textContent = balance;
+      banner.textContent = "FIRLANIR...";
+
+      for (let c = 0; c < 5; c++) {
+        document.getElementById(`reel-${c}`).classList.add("reel-spinning");
+      }
+
+      setTimeout(() => {
+        for (let c = 0; c < 5; c++) {
+          document.getElementById(`reel-${c}`).classList.remove("reel-spinning");
+          grid[c] = [randomSymbolId(), randomSymbolId(), randomSymbolId()];
+        }
+        evaluateWin();
+        spinning = false;
+      }, 450);
+    }
+
+    // 243 Ways soldan sağa ardıcıl kombinasiya hesablaması
+    function evaluateWin() {
+      let totalWin = 0;
+      let winCoords = [];
+
+      SYMBOLS.forEach(sym => {
+        let matchedCols = 0;
+        let ways = 1;
+        let tempCoords = [];
+
+        for (let c = 0; c < 5; c++) {
+          let countInCol = 0;
+          for (let r = 0; r < 3; r++) {
+            if (grid[c][r] === sym.id) {
+              countInCol++;
+              tempCoords.push([c, r]);
+            }
+          }
+          if (countInCol > 0) {
+            matchedCols++;
+            ways *= countInCol;
+          } else {
+            break;
+          }
+        }
+
+        if (matchedCols >= 3) {
+          const mult = matchedCols === 5 ? sym.p5 : matchedCols === 4 ? sym.p4 : sym.p3;
+          totalWin += mult * currentBet * ways;
+          winCoords.push(...tempCoords);
+        }
+      });
+
+      renderReels(winCoords);
+      const banner = document.getElementById("win-banner");
+
+      if (totalWin > 0) {
+        balance += totalWin;
+        document.getElementById("balance-val").textContent = balance;
+        banner.textContent = `QAZANDINIZ: +${totalWin}!`;
+      } else {
+        banner.textContent = "YENİDƏN CƏHD EDİN";
+      }
+    }
+
+    function toggleAuto() {
+      const btn = document.getElementById("auto-btn");
+      if (autoTimer) {
+        stopAuto();
+      } else {
+        btn.classList.add("active-auto");
+        spinReels();
+        autoTimer = setInterval(() => {
+          if (!spinning) spinReels();
+        }, 1100);
+      }
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      document.getElementById("auto-btn").classList.remove("active-auto");
+    }
+
+    renderReels();
+    renderBetControls();
   </script>
 </body>
 </html>
