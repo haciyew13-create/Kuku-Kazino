@@ -227,7 +227,6 @@
       margin-bottom: 3px;
     }
 
-    /* Ödəniş Cədvəli */
     .paytable-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -255,10 +254,7 @@
       align-items: center;
     }
 
-    .pay-icon.dual {
-      font-size: 19px;
-      line-height: 1.05;
-    }
+    .pay-icon.dual { font-size: 19px; line-height: 1.05; }
 
     .pay-icon.seven-num {
       font-weight: 900;
@@ -275,15 +271,10 @@
       width: 58%;
     }
 
-    .pay-row {
-      display: flex;
-      justify-content: space-between;
-    }
-
+    .pay-row { display: flex; justify-content: space-between; }
     .pay-row span:first-child { color: #e8d5b7; }
     .pay-row span:last-child { color: #ffcc4d; }
 
-    /* MEGA / LOGO / MINI Başlığı */
     .jackpot-banner {
       display: flex;
       align-items: center;
@@ -332,7 +323,6 @@
       padding: 0 2px;
     }
 
-    /* 5x3 Slot Çarxları + Real Fırlanma Zolağı */
     .reels-wrapper {
       position: relative;
       display: grid;
@@ -398,7 +388,6 @@
       to { transform: scale(1.16); filter: drop-shadow(0 0 14px #ffea00); }
     }
 
-    /* Qazanc / Məlumat zolağı */
     .win-banner {
       min-height: 22px;
       text-align: center;
@@ -410,7 +399,6 @@
       text-shadow: 0 0 8px rgba(255, 213, 79, 0.6);
     }
 
-    /* FREEPLAY & BET Panelləri */
     .stats-row {
       display: flex;
       justify-content: space-between;
@@ -427,9 +415,7 @@
       text-align: center;
     }
 
-    .stat-box.admin-trigger {
-      cursor: pointer;
-    }
+    .stat-box.admin-trigger { cursor: pointer; }
 
     .stat-label {
       font-size: 11px;
@@ -445,7 +431,6 @@
       margin-top: 1px;
     }
 
-    /* Dairəvi İdarəetmə Düymələri */
     .controls-row {
       display: flex;
       align-items: center;
@@ -492,7 +477,6 @@
 
     .start-btn:active { transform: scale(0.95); }
 
-    /* Aşağı Sürətli Mərc Zolağı */
     .quick-bet-bar {
       display: flex;
       align-items: center;
@@ -543,12 +527,12 @@
       box-shadow: 0 0 8px rgba(220, 50, 40, 0.6);
     }
 
-    /* MODALLAR (GAME BETS, MENYU, ADMİN BALANS) */
+    /* MODALLAR */
     .modal-overlay {
       display: none;
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       z-index: 30;
       align-items: center;
       justify-content: center;
@@ -557,7 +541,9 @@
 
     .modal-box {
       width: 100%;
-      max-width: 370px;
+      max-width: 380px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: rgba(16, 4, 6, 0.98);
       border: 1.5px solid #d49b35;
       border-radius: 14px;
@@ -643,23 +629,6 @@
       outline: none;
     }
 
-    .quick-add-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .add-preset-btn {
-      padding: 8px;
-      border-radius: 7px;
-      border: 1px solid #ffd54f;
-      background: #2b0a0e;
-      color: #ffd54f;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
     .admin-save-btn {
       width: 100%;
       padding: 11px;
@@ -670,13 +639,63 @@
       font-weight: 900;
       font-size: 14px;
       cursor: pointer;
+      margin-bottom: 8px;
     }
+
+    .generated-box {
+      background: #1a0608;
+      border: 1px dashed #ffd54f;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+      text-align: center;
+      display: none;
+    }
+
+    .generated-code-text {
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      font-weight: 900;
+      color: #55ff55;
+      letter-spacing: 1px;
+      margin: 4px 0;
+    }
+
+    .copy-small-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #ffd54f;
+      background: #2b0a0e;
+      color: #ffd54f;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .codes-list {
+      margin-top: 8px;
+      font-size: 11px;
+      max-height: 130px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(255, 213, 79, 0.25);
+      padding-top: 6px;
+    }
+
+    .code-item-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .used-tag { color: #ff6b6b; font-weight: 700; }
+    .free-tag { color: #55ff55; font-weight: 700; }
 
     .admin-feedback {
       min-height: 18px;
       font-size: 12px;
       text-align: center;
-      margin-top: 8px;
+      margin-top: 6px;
       color: #ff6b6b;
       font-weight: 700;
     }
@@ -692,7 +711,7 @@
       <div class="lcd-bezel">
         <div class="casino-code-label">
           <span class="casino-code-badge">👑 Kuku Kazino</span>
-          <span class="casino-code-sub">Giriş parolu</span>
+          <span class="casino-code-sub">Tək istifadəlik kod</span>
         </div>
         <div class="code-slots" id="code-slots"></div>
         <div class="status-msg" id="status-msg"></div>
@@ -754,7 +773,7 @@
         <div class="reel-col" id="reel-4"></div>
       </div>
 
-      <div class="win-banner" id="win-banner">BALANS 0 — ADMİN BALANS ƏLAVƏ ETMƏLİDİR</div>
+      <div class="win-banner" id="win-banner">BALANS 0 — KOD İLƏ YÜKLƏNİR</div>
     </div>
 
     <div>
@@ -807,16 +826,16 @@
           <button class="close-modal" onclick="closeModal('menu-modal')">✕</button>
         </div>
         <button class="menu-action-btn" onclick="openSupport()">💬 Dəstək xidməti (WhatsApp)</button>
-        <button class="menu-action-btn" onclick="switchToAdminModal()">🔐 Admin Balans Artırma</button>
-        <button class="menu-action-btn" onclick="backToLock()">🔒 Parol ekranına qayıt</button>
+        <button class="menu-action-btn" onclick="switchToAdminModal()">🔐 Müştəri Kodu və Balans Yarat</button>
+        <button class="menu-action-btn" onclick="backToLock()">🔒 Yeni Kodla Giriş</button>
       </div>
     </div>
 
-    <!-- ADMİN BALANS ARTIRMA POPUP -->
+    <!-- ADMİN KOD + BALANS PANELİ -->
     <div id="admin-modal" class="modal-overlay" onclick="closeModal('admin-modal')">
       <div class="modal-box" onclick="event.stopPropagation()">
         <div class="modal-header">
-          <div class="modal-title">ADMİN BALANS PANELİ</div>
+          <div class="modal-title">ADMİN KOD & BALANS</div>
           <button class="close-modal" onclick="closeModal('admin-modal')">✕</button>
         </div>
 
@@ -824,26 +843,32 @@
           type="password"
           id="admin-code-input"
           class="admin-input"
-          placeholder="14 rəqəmli admin parolunu yaz..."
+          placeholder="Admin parolu (65788392120967)"
           maxlength="14"
         />
 
         <input
           type="number"
-          id="admin-amount-input"
+          id="admin-client-balance"
           class="admin-input"
-          placeholder="Əlavə ediləcək balans (məs: 1000)"
+          placeholder="Müştərinin balansı (məs: 500)"
           min="1"
         />
 
-        <div class="quick-add-row">
-          <button class="add-preset-btn" onclick="addPresetAmount(100)">+100</button>
-          <button class="add-preset-btn" onclick="addPresetAmount(1000)">+1000</button>
-          <button class="add-preset-btn" onclick="addPresetAmount(10000)">+10000</button>
+        <button class="admin-save-btn" onclick="createOneTimeCode()">
+          YENİ TƏK İSTİFADƏLİK KOD YARAT
+        </button>
+
+        <div class="generated-box" id="generated-box">
+          <div style="font-size:11px;color:#ffd54f;">HAZIR MÜŞTƏRİ KODU:</div>
+          <div class="generated-code-text" id="generated-code-text"></div>
+          <div style="font-size:11px;color:#fff;margin-bottom:6px;" id="generated-bal-info"></div>
+          <button class="copy-small-btn" onclick="copyGeneratedCode()">Kodu Kopyala</button>
         </div>
 
-        <button class="admin-save-btn" onclick="applyCustomAdminBalance()">BALANSI ARTIR</button>
         <div class="admin-feedback" id="admin-feedback"></div>
+
+        <div class="codes-list" id="codes-list"></div>
       </div>
     </div>
   </div>
@@ -854,15 +879,34 @@
       window.Telegram.WebApp.expand();
     }
 
-    /* --- GİRİŞ PAROLU VƏ WHATSAPP --- */
     const WHATSAPP_NUMBER = "66640899136";
     const WHATSAPP_TEXT = encodeURIComponent("Salam, Kuku Kazino dəstək xidməti ilə əlaqə saxlayıram.");
-    const CORRECT_CODE = "65788392120967";
+    const MASTER_ADMIN_CODE = "65788392120967";
+    const STORAGE_KEY = "kuku_kazino_onetime_codes_v1";
 
+    // Hər kod: { code: "14 rəqəm", balance: 500, used: false }
+    let issuedCodes = loadCodes();
     let entered = "";
+    let lastGeneratedCode = "";
+
     const slotsEl = document.getElementById("code-slots");
     const statusEl = document.getElementById("status-msg");
     const lockScreen = document.getElementById("lock-screen");
+
+    function loadCodes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCodes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(issuedCodes));
+      } catch (e) {}
+    }
 
     function openSupport() {
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
@@ -911,20 +955,57 @@
         triggerShake();
         return;
       }
-      if (entered === CORRECT_CODE) {
+
+      // Master admin kodu daxil edilsə, 0 balansla daxil olur və admin paneldən kod/balans yarada bilər
+      if (entered === MASTER_ADMIN_CODE) {
         statusEl.style.color = "#55ff55";
-        statusEl.textContent = "Kod təsdiqləndi!";
+        statusEl.textContent = "Admin girişi təsdiqləndi!";
         setTimeout(() => {
+          balance = 0;
+          document.getElementById("balance-val").textContent = balance;
+          document.getElementById("win-banner").textContent = "ADMİN REJİMİ — KOD YARAT VƏ YA BALANS YÜKLƏ";
           document.getElementById("auth-wrapper").style.display = "none";
           document.getElementById("slot-game").style.display = "flex";
         }, 300);
-      } else {
+        return;
+      }
+
+      // Müştəri tək istifadəlik kodunu yoxla
+      const foundIndex = issuedCodes.findIndex(item => item.code === entered);
+
+      if (foundIndex === -1) {
         statusEl.style.color = "#ff6b6b";
-        statusEl.textContent = "Xəta: Kod yanlışdır!";
+        statusEl.textContent = "Xəta: Kod tapılmadı və ya yanlışdır!";
         triggerShake();
         entered = "";
         renderSlots();
+        return;
       }
+
+      if (issuedCodes[foundIndex].used) {
+        statusEl.style.color = "#ff6b6b";
+        statusEl.textContent = "Bu kod artıq istifadə olunub!";
+        triggerShake();
+        entered = "";
+        renderSlots();
+        return;
+      }
+
+      // Kodu tək istifadəlik kimi işarələ və təyin edilmiş balansı avtomatik yüklə
+      const assignedBalance = issuedCodes[foundIndex].balance;
+      issuedCodes[foundIndex].used = true;
+      saveCodes();
+
+      statusEl.style.color = "#55ff55";
+      statusEl.textContent = `Kod təsdiqləndi! Balans: ${assignedBalance}`;
+
+      setTimeout(() => {
+        balance = assignedBalance;
+        document.getElementById("balance-val").textContent = balance;
+        document.getElementById("win-banner").textContent = `BALANS YÜKLƏNDİ: ${balance} — UĞURLAR!`;
+        document.getElementById("auth-wrapper").style.display = "none";
+        document.getElementById("slot-game").style.display = "flex";
+      }, 350);
     }
 
     function triggerShake() {
@@ -936,6 +1017,8 @@
     function backToLock() {
       stopAuto();
       closeAllModals();
+      balance = 0;
+      document.getElementById("balance-val").textContent = balance;
       entered = "";
       statusEl.textContent = "";
       renderSlots();
@@ -945,11 +1028,83 @@
 
     renderSlots();
 
+    /* --- ADMİN TƏK İSTİFADƏLİK KOD + BALANS YARATMA --- */
+    function generateRandom14Digit() {
+      let code = "";
+      for (let i = 0; i < 14; i++) {
+        code += Math.floor(Math.random() * 10);
+      }
+      if (code === MASTER_ADMIN_CODE || issuedCodes.some(x => x.code === code)) {
+        return generateRandom14Digit();
+      }
+      return code;
+    }
+
+    function createOneTimeCode() {
+      const adminPass = document.getElementById("admin-code-input").value.trim();
+      const balVal = parseInt(document.getElementById("admin-client-balance").value, 10);
+      const fb = document.getElementById("admin-feedback");
+
+      if (adminPass !== MASTER_ADMIN_CODE) {
+        fb.style.color = "#ff6b6b";
+        fb.textContent = "Admin parolu yanlışdır!";
+        return;
+      }
+
+      if (!balVal || balVal <= 0) {
+        fb.style.color = "#ff6b6b";
+        fb.textContent = "Müştəri üçün düzgün balans yazın!";
+        return;
+      }
+
+      const newCode = generateRandom14Digit();
+      issuedCodes.unshift({
+        code: newCode,
+        balance: balVal,
+        used: false
+      });
+      saveCodes();
+
+      lastGeneratedCode = newCode;
+      document.getElementById("generated-box").style.display = "block";
+      document.getElementById("generated-code-text").textContent = newCode;
+      document.getElementById("generated-bal-info").textContent = `Avtomatik balans: ${balVal} (1 dəfəlik kod)`;
+      document.getElementById("admin-client-balance").value = "";
+
+      fb.style.color = "#55ff55";
+      fb.textContent = "Yeni tək istifadəlik kod yaradıldı!";
+      renderCodesHistory();
+    }
+
+    function copyGeneratedCode() {
+      if (!lastGeneratedCode) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastGeneratedCode).catch(() => {});
+      }
+      const fb = document.getElementById("admin-feedback");
+      fb.style.color = "#55ff55";
+      fb.textContent = `Kopyalandı: ${lastGeneratedCode}`;
+    }
+
+    function renderCodesHistory() {
+      const listEl = document.getElementById("codes-list");
+      if (!issuedCodes.length) {
+        listEl.innerHTML = `<div style="color:#aaa;text-align:center;">Hələ müştəri kodu yaradılmayıb</div>`;
+        return;
+      }
+      listEl.innerHTML = issuedCodes.slice(0, 15).map(item => `
+        <div class="code-item-row">
+          <span>${item.code} (Balans: <b>${item.balance}</b>)</span>
+          <span class="${item.used ? "used-tag" : "free-tag"}">${item.used ? "İSTİFADƏ OLUNUB" : "AKTİV"}</span>
+        </div>
+      `).join("");
+    }
+
     /* --- MEGA LUCKY 243 SLOT MƏNTİQİ --- */
     const ALL_BETS = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 800, 1000];
     let currentBet = 1;
     let quickOffset = 0;
-    let balance = 0; // Başlanğıc balans 0-dır; yalnız admin artıra bilər
+    let balance = 0;
     let spinning = false;
     let autoTimer = null;
     let freeplayTapCount = 0;
@@ -1086,11 +1241,10 @@
     function switchToAdminModal() {
       closeModal("menu-modal");
       document.getElementById("admin-feedback").textContent = "";
-      document.getElementById("admin-feedback").style.color = "#ff6b6b";
+      renderCodesHistory();
       openModal("admin-modal");
     }
 
-    // FREEPLAY üzərinə 5 dəfə ardıcıl basanda gizli Admin Panel açılır
     function handleFreeplayTap() {
       freeplayTapCount++;
       clearTimeout(freeplayTapTimer);
@@ -1102,44 +1256,6 @@
           freeplayTapCount = 0;
         }, 1200);
       }
-    }
-
-    function verifyAdminCode() {
-      const codeVal = document.getElementById("admin-code-input").value.trim();
-      const fb = document.getElementById("admin-feedback");
-      if (codeVal !== CORRECT_CODE) {
-        fb.style.color = "#ff6b6b";
-        fb.textContent = "Admin parolu yanlışdır!";
-        return false;
-      }
-      return true;
-    }
-
-    function addPresetAmount(amt) {
-      const fb = document.getElementById("admin-feedback");
-      if (!verifyAdminCode()) return;
-      balance += amt;
-      document.getElementById("balance-val").textContent = balance;
-      document.getElementById("win-banner").textContent = `BALANS ARTIRILDI: +${amt}`;
-      fb.style.color = "#55ff55";
-      fb.textContent = `+${amt} balans əlavə olundu! Yeni balans: ${balance}`;
-    }
-
-    function applyCustomAdminBalance() {
-      const fb = document.getElementById("admin-feedback");
-      if (!verifyAdminCode()) return;
-      const amt = parseInt(document.getElementById("admin-amount-input").value, 10);
-      if (!amt || amt <= 0) {
-        fb.style.color = "#ff6b6b";
-        fb.textContent = "Düzgün məbləğ daxil edin!";
-        return;
-      }
-      balance += amt;
-      document.getElementById("balance-val").textContent = balance;
-      document.getElementById("win-banner").textContent = `BALANS ARTIRILDI: +${amt}`;
-      fb.style.color = "#55ff55";
-      fb.textContent = `+${amt} balans əlavə olundu! Yeni balans: ${balance}`;
-      document.getElementById("admin-amount-input").value = "";
     }
 
     function randomSymbolId() {
@@ -1160,7 +1276,7 @@
       const banner = document.getElementById("win-banner");
 
       if (balance < currentBet) {
-        banner.textContent = "BALANS 0-DIR — ADMİN BALANS ƏLAVƏ ETMƏLİDİR";
+        banner.textContent = "BALANS KİFAYƏT ETMİR — YENİ KOD ALIN";
         stopAuto();
         return;
       }
@@ -1182,7 +1298,6 @@
         setReelSpinning(c, true);
       }
 
-      // Hər çarx ardıcıl olaraq dayanır
       for (let c = 0; c < 5; c++) {
         setTimeout(() => {
           grid[c] = finalCols[c];
@@ -1236,7 +1351,7 @@
         document.getElementById("balance-val").textContent = balance;
         banner.textContent = `QAZANDINIZ: +${totalWin}!`;
       } else {
-        banner.textContent = balance === 0 ? "BALANS BİTDİ — ADMİN BALANS ƏLAVƏ ETMƏLİDİR" : "YENİDƏN CƏHD EDİN";
+        banner.textContent = balance === 0 ? "BALANS BİTDİ — YENİ KOD ALIN" : "YENİDƏN CƏHD EDİN";
       }
     }
 
@@ -1246,7 +1361,7 @@
         stopAuto();
       } else {
         if (balance < currentBet) {
-          document.getElementById("win-banner").textContent = "BALANS 0-DIR — ADMİN BALANS ƏLAVƏ ETMƏLİDİR";
+          document.getElementById("win-banner").textContent = "BALANS KİFAYƏT ETMİR";
           return;
         }
         btn.classList.add("active-auto");
