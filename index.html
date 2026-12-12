@@ -227,7 +227,7 @@
       margin-bottom: 3px;
     }
 
-    /* Ödəniş Cədvəli (2x3) */
+    /* Ödəniş Cədvəli */
     .paytable-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -299,7 +299,6 @@
       border-radius: 6px;
       text-align: center;
       padding: 2px 4px;
-      position: relative;
     }
 
     .jp-title {
@@ -333,13 +332,13 @@
       padding: 0 2px;
     }
 
-    /* 5x3 Slot Çarxları */
+    /* 5x3 Slot Çarxları + Real Fırlanma Zolağı */
     .reels-wrapper {
       position: relative;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 5px;
-      background: rgba(15, 2, 4, 0.7);
+      background: rgba(15, 2, 4, 0.75);
       padding: 4px;
       border-radius: 8px;
     }
@@ -348,23 +347,38 @@
       background: linear-gradient(180deg, #160406 0%, #2b070b 50%, #160406 100%);
       border: 1.5px solid #9c6a34;
       border-radius: 6px;
+      height: 225px;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .reel-strip {
       display: flex;
       flex-direction: column;
-      justify-content: space-around;
       align-items: center;
-      height: 225px;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
+      width: 100%;
+      will-change: transform;
+    }
+
+    .reel-strip.spinning-strip {
+      animation: reelScroll 0.24s linear infinite;
+      filter: blur(1.2px);
+    }
+
+    @keyframes reelScroll {
+      0% { transform: translateY(-210px); }
+      100% { transform: translateY(0px); }
     }
 
     .symbol-cell {
-      height: 70px;
+      height: 75px;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 44px;
-      transition: transform 0.15s ease;
+      flex-shrink: 0;
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.85));
     }
 
@@ -384,17 +398,7 @@
       to { transform: scale(1.16); filter: drop-shadow(0 0 14px #ffea00); }
     }
 
-    .reel-spinning .symbol-cell {
-      animation: blurSpin 0.12s linear infinite;
-    }
-
-    @keyframes blurSpin {
-      0% { transform: translateY(-6px); opacity: 0.7; }
-      50% { transform: translateY(6px); opacity: 1; }
-      100% { transform: translateY(-6px); opacity: 0.7; }
-    }
-
-    /* Qazanc xəbərdarlıq zolağı */
+    /* Qazanc / Məlumat zolağı */
     .win-banner {
       min-height: 22px;
       text-align: center;
@@ -421,6 +425,10 @@
       border-radius: 8px;
       padding: 5px 10px;
       text-align: center;
+    }
+
+    .stat-box.admin-trigger {
+      cursor: pointer;
     }
 
     .stat-label {
@@ -479,7 +487,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       box-shadow: 0 0 18px rgba(255, 255, 255, 0.2), inset 0 0 0 4px #0a0203, inset 0 0 0 6px rgba(255, 255, 255, 0.85);
     }
 
@@ -536,46 +543,47 @@
       box-shadow: 0 0 8px rgba(220, 50, 40, 0.6);
     }
 
-    /* GAME BETS MODAL (2-ci şəkildəki menyu) */
-    #bet-modal {
+    /* MODALLAR (GAME BETS, MENYU, ADMİN BALANS) */
+    .modal-overlay {
       display: none;
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       z-index: 30;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 12px;
     }
 
-    .bet-modal-box {
+    .modal-box {
       width: 100%;
-      background: rgba(14, 3, 4, 0.96);
-      border: 1.5px solid #d8d8d8;
-      border-radius: 12px;
-      padding: 10px 10px 12px;
+      max-width: 370px;
+      background: rgba(16, 4, 6, 0.98);
+      border: 1.5px solid #d49b35;
+      border-radius: 14px;
+      padding: 12px;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95);
     }
 
-    .bet-modal-header {
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .bet-modal-title {
+    .modal-title {
       font-size: 14px;
       font-weight: 900;
       letter-spacing: 1px;
-      color: #fff;
+      color: #ffd54f;
       margin: 0 auto;
     }
 
     .close-modal {
       background: none;
       border: none;
-      color: #ffd54f;
+      color: #fff;
       font-size: 18px;
       font-weight: 900;
       cursor: pointer;
@@ -600,7 +608,7 @@
 
     .grid-bet-btn.selected {
       background: #9e231b;
-      border-color: #fff;
+      border-color: #ffd54f;
     }
 
     .bet-limits-note {
@@ -608,7 +616,69 @@
       font-size: 10px;
       color: #9e8a8a;
       margin-top: 8px;
-      letter-spacing: 0.6px;
+    }
+
+    .menu-action-btn {
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      background: #27080b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .admin-input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid #8c5a2b;
+      background: #120304;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .quick-add-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .add-preset-btn {
+      padding: 8px;
+      border-radius: 7px;
+      border: 1px solid #ffd54f;
+      background: #2b0a0e;
+      color: #ffd54f;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-save-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #ffd54f, #ffb300);
+      color: #160406;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .admin-feedback {
+      min-height: 18px;
+      font-size: 12px;
+      text-align: center;
+      margin-top: 8px;
+      color: #ff6b6b;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -684,15 +754,15 @@
         <div class="reel-col" id="reel-4"></div>
       </div>
 
-      <div class="win-banner" id="win-banner">KUKU KAZINO — UĞURLAR!</div>
+      <div class="win-banner" id="win-banner">BALANS 0 — ADMİN BALANS ƏLAVƏ ETMƏLİDİR</div>
     </div>
 
     <div>
       <!-- FREEPLAY & BET -->
       <div class="stats-row">
-        <div class="stat-box">
+        <div class="stat-box admin-trigger" onclick="handleFreeplayTap()">
           <div class="stat-label">FREEPLAY</div>
-          <div class="stat-value" id="balance-val">10000</div>
+          <div class="stat-value" id="balance-val">0</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">BET</div>
@@ -700,13 +770,13 @@
         </div>
       </div>
 
-      <!-- Dairəvi Düymələr -->
+      <!-- Dairəvi İdarəetmə Düymələri -->
       <div class="controls-row">
         <button class="circle-btn" title="Girişə qayıt" onclick="backToLock()">🏠</button>
         <button class="circle-btn medium" id="auto-btn" title="Avto fırlat" onclick="toggleAuto()">A</button>
         <button class="start-btn" id="start-btn" onclick="spinReels()">START</button>
-        <button class="circle-btn medium" title="Mərc cədvəli" onclick="openBetModal()">🪙</button>
-        <button class="circle-btn" title="Dəstək" onclick="openSupport()">☰</button>
+        <button class="circle-btn medium" title="Mərc cədvəli" onclick="openModal('bet-modal')">🪙</button>
+        <button class="circle-btn" title="Menyu" onclick="openModal('menu-modal')">☰</button>
       </div>
 
       <!-- Aşağı Mərc Seçimi -->
@@ -717,15 +787,63 @@
       </div>
     </div>
 
-    <!-- GAME BETS POPUP (2-ci şəkildəki) -->
-    <div id="bet-modal" onclick="closeBetModal(event)">
-      <div class="bet-modal-box" onclick="event.stopPropagation()">
-        <div class="bet-modal-header">
-          <div class="bet-modal-title">GAME BETS</div>
-          <button class="close-modal" onclick="closeBetModal()">✕</button>
+    <!-- GAME BETS POPUP -->
+    <div id="bet-modal" class="modal-overlay" onclick="closeModal('bet-modal')">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title">GAME BETS</div>
+          <button class="close-modal" onclick="closeModal('bet-modal')">✕</button>
         </div>
         <div class="bet-grid" id="bet-grid"></div>
         <div class="bet-limits-note">MIN. BET 1 - MAX. BET 1000</div>
+      </div>
+    </div>
+
+    <!-- MENYU POPUP -->
+    <div id="menu-modal" class="modal-overlay" onclick="closeModal('menu-modal')">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title">KUKU KAZINO MENYU</div>
+          <button class="close-modal" onclick="closeModal('menu-modal')">✕</button>
+        </div>
+        <button class="menu-action-btn" onclick="openSupport()">💬 Dəstək xidməti (WhatsApp)</button>
+        <button class="menu-action-btn" onclick="switchToAdminModal()">🔐 Admin Balans Artırma</button>
+        <button class="menu-action-btn" onclick="backToLock()">🔒 Parol ekranına qayıt</button>
+      </div>
+    </div>
+
+    <!-- ADMİN BALANS ARTIRMA POPUP -->
+    <div id="admin-modal" class="modal-overlay" onclick="closeModal('admin-modal')">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title">ADMİN BALANS PANELİ</div>
+          <button class="close-modal" onclick="closeModal('admin-modal')">✕</button>
+        </div>
+
+        <input
+          type="password"
+          id="admin-code-input"
+          class="admin-input"
+          placeholder="14 rəqəmli admin parolunu yaz..."
+          maxlength="14"
+        />
+
+        <input
+          type="number"
+          id="admin-amount-input"
+          class="admin-input"
+          placeholder="Əlavə ediləcək balans (məs: 1000)"
+          min="1"
+        />
+
+        <div class="quick-add-row">
+          <button class="add-preset-btn" onclick="addPresetAmount(100)">+100</button>
+          <button class="add-preset-btn" onclick="addPresetAmount(1000)">+1000</button>
+          <button class="add-preset-btn" onclick="addPresetAmount(10000)">+10000</button>
+        </div>
+
+        <button class="admin-save-btn" onclick="applyCustomAdminBalance()">BALANSI ARTIR</button>
+        <div class="admin-feedback" id="admin-feedback"></div>
       </div>
     </div>
   </div>
@@ -817,6 +935,7 @@
 
     function backToLock() {
       stopAuto();
+      closeAllModals();
       entered = "";
       statusEl.textContent = "";
       renderSlots();
@@ -830,9 +949,11 @@
     const ALL_BETS = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 800, 1000];
     let currentBet = 1;
     let quickOffset = 0;
-    let balance = 10000;
+    let balance = 0; // Başlanğıc balans 0-dır; yalnız admin artıra bilər
     let spinning = false;
     let autoTimer = null;
+    let freeplayTapCount = 0;
+    let freeplayTapTimer = null;
 
     const SYMBOLS = [
       { id: "seven",  icon: "7",  isSeven: true,  p3: 10, p4: 50, p5: 500 },
@@ -844,7 +965,6 @@
       { id: "cherry", icon: "🍒", isSeven: false, p3: 1,  p4: 4,  p5: 8 }
     ];
 
-    // İlkin şəkilə bənzər 5x3 düzülüş
     let grid = [
       ["orange", "melon", "lemon"],
       ["cherry", "plum",  "plum"],
@@ -891,12 +1011,30 @@
       const winSet = new Set(winCoords.map(([c, r]) => `${c}-${r}`));
       for (let c = 0; c < 5; c++) {
         const colEl = document.getElementById(`reel-${c}`);
-        colEl.innerHTML = grid[c].map((symId, r) => {
+        const cellsHtml = grid[c].map((symId, r) => {
           const sym = SYMBOLS.find(s => s.id === symId);
           const isWin = winSet.has(`${c}-${r}`) ? "win-pulse" : "";
           const sevenCls = sym.isSeven ? "seven" : "";
           return `<div class="symbol-cell ${sevenCls} ${isWin}">${sym.icon}</div>`;
         }).join("");
+
+        colEl.innerHTML = `<div class="reel-strip" id="strip-${c}">${cellsHtml}</div>`;
+      }
+    }
+
+    function setReelSpinning(c, active) {
+      const colEl = document.getElementById(`reel-${c}`);
+      if (active) {
+        const extra = [randomSymbolId(), randomSymbolId(), randomSymbolId(), randomSymbolId(), randomSymbolId()];
+        const all = [...grid[c], ...extra];
+        const html = all.map(symId => {
+          const sym = SYMBOLS.find(s => s.id === symId);
+          const sevenCls = sym.isSeven ? "seven" : "";
+          return `<div class="symbol-cell ${sevenCls}">${sym.icon}</div>`;
+        }).join("");
+        colEl.innerHTML = `<div class="reel-strip spinning-strip">${html}</div>`;
+      } else {
+        renderReels();
       }
     }
 
@@ -916,7 +1054,7 @@
       renderPaytable();
     }
 
-    function selectBet(val, closeModal = false) {
+    function selectBet(val, closeModalFlag = false) {
       if (spinning) return;
       currentBet = val;
       const idx = ALL_BETS.indexOf(val);
@@ -924,7 +1062,7 @@
         quickOffset = Math.max(0, Math.min(ALL_BETS.length - 5, idx - 2));
       }
       renderBetControls();
-      if (closeModal) closeBetModal();
+      if (closeModalFlag) closeModal("bet-modal");
     }
 
     function shiftQuickBets(dir) {
@@ -932,13 +1070,76 @@
       renderBetControls();
     }
 
-    function openBetModal() {
+    function openModal(id) {
       if (spinning) return;
-      document.getElementById("bet-modal").style.display = "flex";
+      document.getElementById(id).style.display = "flex";
     }
 
-    function closeBetModal() {
-      document.getElementById("bet-modal").style.display = "none";
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function closeAllModals() {
+      ["bet-modal", "menu-modal", "admin-modal"].forEach(id => closeModal(id));
+    }
+
+    function switchToAdminModal() {
+      closeModal("menu-modal");
+      document.getElementById("admin-feedback").textContent = "";
+      document.getElementById("admin-feedback").style.color = "#ff6b6b";
+      openModal("admin-modal");
+    }
+
+    // FREEPLAY üzərinə 5 dəfə ardıcıl basanda gizli Admin Panel açılır
+    function handleFreeplayTap() {
+      freeplayTapCount++;
+      clearTimeout(freeplayTapTimer);
+      if (freeplayTapCount >= 5) {
+        freeplayTapCount = 0;
+        switchToAdminModal();
+      } else {
+        freeplayTapTimer = setTimeout(() => {
+          freeplayTapCount = 0;
+        }, 1200);
+      }
+    }
+
+    function verifyAdminCode() {
+      const codeVal = document.getElementById("admin-code-input").value.trim();
+      const fb = document.getElementById("admin-feedback");
+      if (codeVal !== CORRECT_CODE) {
+        fb.style.color = "#ff6b6b";
+        fb.textContent = "Admin parolu yanlışdır!";
+        return false;
+      }
+      return true;
+    }
+
+    function addPresetAmount(amt) {
+      const fb = document.getElementById("admin-feedback");
+      if (!verifyAdminCode()) return;
+      balance += amt;
+      document.getElementById("balance-val").textContent = balance;
+      document.getElementById("win-banner").textContent = `BALANS ARTIRILDI: +${amt}`;
+      fb.style.color = "#55ff55";
+      fb.textContent = `+${amt} balans əlavə olundu! Yeni balans: ${balance}`;
+    }
+
+    function applyCustomAdminBalance() {
+      const fb = document.getElementById("admin-feedback");
+      if (!verifyAdminCode()) return;
+      const amt = parseInt(document.getElementById("admin-amount-input").value, 10);
+      if (!amt || amt <= 0) {
+        fb.style.color = "#ff6b6b";
+        fb.textContent = "Düzgün məbləğ daxil edin!";
+        return;
+      }
+      balance += amt;
+      document.getElementById("balance-val").textContent = balance;
+      document.getElementById("win-banner").textContent = `BALANS ARTIRILDI: +${amt}`;
+      fb.style.color = "#55ff55";
+      fb.textContent = `+${amt} balans əlavə olundu! Yeni balans: ${balance}`;
+      document.getElementById("admin-amount-input").value = "";
     }
 
     function randomSymbolId() {
@@ -959,7 +1160,7 @@
       const banner = document.getElementById("win-banner");
 
       if (balance < currentBet) {
-        banner.textContent = "BALANS KİFAYƏT ETMİR!";
+        banner.textContent = "BALANS 0-DIR — ADMİN BALANS ƏLAVƏ ETMƏLİDİR";
         stopAuto();
         return;
       }
@@ -967,23 +1168,34 @@
       spinning = true;
       balance -= currentBet;
       document.getElementById("balance-val").textContent = balance;
-      banner.textContent = "FIRLANIR...";
+      banner.textContent = "MEYVƏLƏR FIRLANIR...";
+
+      const finalCols = [
+        [randomSymbolId(), randomSymbolId(), randomSymbolId()],
+        [randomSymbolId(), randomSymbolId(), randomSymbolId()],
+        [randomSymbolId(), randomSymbolId(), randomSymbolId()],
+        [randomSymbolId(), randomSymbolId(), randomSymbolId()],
+        [randomSymbolId(), randomSymbolId(), randomSymbolId()]
+      ];
 
       for (let c = 0; c < 5; c++) {
-        document.getElementById(`reel-${c}`).classList.add("reel-spinning");
+        setReelSpinning(c, true);
       }
 
-      setTimeout(() => {
-        for (let c = 0; c < 5; c++) {
-          document.getElementById(`reel-${c}`).classList.remove("reel-spinning");
-          grid[c] = [randomSymbolId(), randomSymbolId(), randomSymbolId()];
-        }
-        evaluateWin();
-        spinning = false;
-      }, 450);
+      // Hər çarx ardıcıl olaraq dayanır
+      for (let c = 0; c < 5; c++) {
+        setTimeout(() => {
+          grid[c] = finalCols[c];
+          setReelSpinning(c, false);
+
+          if (c === 4) {
+            evaluateWin();
+            spinning = false;
+          }
+        }, 420 + c * 150);
+      }
     }
 
-    // 243 Ways soldan sağa ardıcıl kombinasiya hesablaması
     function evaluateWin() {
       let totalWin = 0;
       let winCoords = [];
@@ -1024,7 +1236,7 @@
         document.getElementById("balance-val").textContent = balance;
         banner.textContent = `QAZANDINIZ: +${totalWin}!`;
       } else {
-        banner.textContent = "YENİDƏN CƏHD EDİN";
+        banner.textContent = balance === 0 ? "BALANS BİTDİ — ADMİN BALANS ƏLAVƏ ETMƏLİDİR" : "YENİDƏN CƏHD EDİN";
       }
     }
 
@@ -1033,11 +1245,15 @@
       if (autoTimer) {
         stopAuto();
       } else {
+        if (balance < currentBet) {
+          document.getElementById("win-banner").textContent = "BALANS 0-DIR — ADMİN BALANS ƏLAVƏ ETMƏLİDİR";
+          return;
+        }
         btn.classList.add("active-auto");
         spinReels();
         autoTimer = setInterval(() => {
           if (!spinning) spinReels();
-        }, 1100);
+        }, 1450);
       }
     }
 
