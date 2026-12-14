@@ -698,6 +698,7 @@
       margin-top: 6px;
       color: #ff6b6b;
       font-weight: 700;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -890,12 +891,7 @@
     const lockScreen = document.getElementById("lock-screen");
 
     function isSupabaseConfigured() {
-      return (
-        SUPABASE_URL &&
-        SUPABASE_ANON_KEY &&
-        !SUPABASE_URL.includes("BURAYA_") &&
-        !SUPABASE_ANON_KEY.includes("BURAYA_")
-      );
+      return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
     }
 
     async function sbFetch(path, options = {}) {
@@ -909,11 +905,10 @@
           ...(options.headers || {})
         }
       });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(errText || `HTTP ${res.status}`);
-      }
       const txt = await res.text();
+      if (!res.ok) {
+        throw new Error(`${res.status}: ${txt}`);
+      }
       return txt ? JSON.parse(txt) : null;
     }
 
@@ -1046,7 +1041,7 @@
         }, 350);
       } catch (err) {
         statusEl.style.color = "#ff6b6b";
-        statusEl.textContent = "Baza ilə əlaqə xətası baş verdi!";
+        statusEl.textContent = `Baza xətası: ${err.message}`;
         triggerShake();
       } finally {
         isCheckingCode = false;
@@ -1131,7 +1126,7 @@
         await renderCodesHistory();
       } catch (err) {
         fb.style.color = "#ff6b6b";
-        fb.textContent = "Baza xətası: kod yazıla bilmədi!";
+        fb.textContent = `Baza xətası: ${err.message}`;
       }
     }
 
@@ -1165,7 +1160,7 @@
           </div>
         `).join("");
       } catch (err) {
-        listEl.innerHTML = `<div style="color:#ff6b6b;text-align:center;">Siyahı yüklənmədi</div>`;
+        listEl.innerHTML = `<div style="color:#ff6b6b;text-align:center;">Siyahı yüklənmədi: ${err.message}</div>`;
       }
     }
 
