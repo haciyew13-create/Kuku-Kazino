@@ -748,10 +748,8 @@
     <div>
       <div class="top-clock" id="live-clock">15:05</div>
 
-      <!-- Yuxarı Ödəniş Cədvəli -->
       <div class="paytable-grid" id="paytable-grid"></div>
 
-      <!-- MEGA / Mega Lucky 243 / MINI -->
       <div class="jackpot-banner">
         <div class="jp-box">
           <div class="jp-title">MEGA</div>
@@ -764,7 +762,6 @@
         </div>
       </div>
 
-      <!-- 5x3 Çarxlar -->
       <div class="reels-wrapper" id="reels-wrapper">
         <div class="reel-col" id="reel-0"></div>
         <div class="reel-col" id="reel-1"></div>
@@ -777,7 +774,6 @@
     </div>
 
     <div>
-      <!-- FREEPLAY & BET -->
       <div class="stats-row">
         <div class="stat-box admin-trigger" onclick="handleFreeplayTap()">
           <div class="stat-label">FREEPLAY</div>
@@ -789,7 +785,6 @@
         </div>
       </div>
 
-      <!-- Dairəvi İdarəetmə Düymələri -->
       <div class="controls-row">
         <button class="circle-btn" title="Girişə qayıt" onclick="backToLock()">🏠</button>
         <button class="circle-btn medium" id="auto-btn" title="Avto fırlat" onclick="toggleAuto()">A</button>
@@ -798,7 +793,6 @@
         <button class="circle-btn" title="Menyu" onclick="openModal('menu-modal')">☰</button>
       </div>
 
-      <!-- Aşağı Mərc Seçimi -->
       <div class="quick-bet-bar">
         <button class="nav-arrow" onclick="shiftQuickBets(-1)">◀</button>
         <div class="quick-bets-list" id="quick-bets-list"></div>
@@ -879,33 +873,48 @@
       window.Telegram.WebApp.expand();
     }
 
+    /* ================= SUPABASE KONFİQURASİYASI ================= */
+    const SUPABASE_URL = "https://hbpkhspxosdlutgmkzct.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_9MK9bcHI7tKeuTqUplahqQ_3fZ3GLfS";
+
     const WHATSAPP_NUMBER = "66640899136";
     const WHATSAPP_TEXT = encodeURIComponent("Salam, Kuku Kazino dəstək xidməti ilə əlaqə saxlayıram.");
     const MASTER_ADMIN_CODE = "65788392120967";
-    const STORAGE_KEY = "kuku_kazino_onetime_codes_v1";
 
-    // Hər kod: { code: "14 rəqəm", balance: 500, used: false }
-    let issuedCodes = loadCodes();
     let entered = "";
     let lastGeneratedCode = "";
+    let isCheckingCode = false;
 
     const slotsEl = document.getElementById("code-slots");
     const statusEl = document.getElementById("status-msg");
     const lockScreen = document.getElementById("lock-screen");
 
-    function loadCodes() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
+    function isSupabaseConfigured() {
+      return (
+        SUPABASE_URL &&
+        SUPABASE_ANON_KEY &&
+        !SUPABASE_URL.includes("BURAYA_") &&
+        !SUPABASE_ANON_KEY.includes("BURAYA_")
+      );
     }
 
-    function saveCodes() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(issuedCodes));
-      } catch (e) {}
+    async function sbFetch(path, options = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation",
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || `HTTP ${res.status}`);
+      }
+      const txt = await res.text();
+      return txt ? JSON.parse(txt) : null;
     }
 
     function openSupport() {
@@ -934,6 +943,7 @@
     }
 
     function pressDigit(d) {
+      if (isCheckingCode) return;
       statusEl.textContent = "";
       if (entered.length < 14) {
         entered += d;
@@ -942,6 +952,7 @@
     }
 
     function pressBack() {
+      if (isCheckingCode) return;
       statusEl.textContent = "";
       if (entered.length > 0) {
         entered = entered.slice(0, -1);
@@ -949,63 +960,97 @@
       }
     }
 
-    function pressOk() {
+    async function pressOk() {
+      if (isCheckingCode) return;
+
       if (entered.length < 14) {
         statusEl.textContent = `14 rəqəm daxil edin (${entered.length}/14)`;
         triggerShake();
         return;
       }
 
-      // Master admin kodu daxil edilsə, 0 balansla daxil olur və admin paneldən kod/balans yarada bilər
       if (entered === MASTER_ADMIN_CODE) {
         statusEl.style.color = "#55ff55";
         statusEl.textContent = "Admin girişi təsdiqləndi!";
         setTimeout(() => {
           balance = 0;
           document.getElementById("balance-val").textContent = balance;
-          document.getElementById("win-banner").textContent = "ADMİN REJİMİ — KOD YARAT VƏ YA BALANS YÜKLƏ";
+          document.getElementById("win-banner").textContent = "ADMİN REJİMİ — KOD YARAT";
           document.getElementById("auth-wrapper").style.display = "none";
           document.getElementById("slot-game").style.display = "flex";
         }, 300);
         return;
       }
 
-      // Müştəri tək istifadəlik kodunu yoxla
-      const foundIndex = issuedCodes.findIndex(item => item.code === entered);
-
-      if (foundIndex === -1) {
+      if (!isSupabaseConfigured()) {
         statusEl.style.color = "#ff6b6b";
-        statusEl.textContent = "Xəta: Kod tapılmadı və ya yanlışdır!";
+        statusEl.textContent = "Supabase URL və KEY daxil edilməyib!";
         triggerShake();
-        entered = "";
-        renderSlots();
         return;
       }
 
-      if (issuedCodes[foundIndex].used) {
+      isCheckingCode = true;
+      statusEl.style.color = "#ffd54f";
+      statusEl.textContent = "Kod bazada yoxlanılır...";
+
+      try {
+        const rows = await sbFetch(`voucher_codes?code=eq.${encodeURIComponent(entered)}&select=*`);
+
+        if (!rows || rows.length === 0) {
+          statusEl.style.color = "#ff6b6b";
+          statusEl.textContent = "Xəta: Kod tapılmadı və ya yanlışdır!";
+          triggerShake();
+          entered = "";
+          renderSlots();
+          return;
+        }
+
+        const record = rows[0];
+
+        if (record.used) {
+          statusEl.style.color = "#ff6b6b";
+          statusEl.textContent = "Bu kod artıq istifadə olunub!";
+          triggerShake();
+          entered = "";
+          renderSlots();
+          return;
+        }
+
+        const updated = await sbFetch(
+          `voucher_codes?id=eq.${record.id}&used=eq.false`,
+          {
+            method: "PATCH",
+            body: JSON.stringify({ used: true })
+          }
+        );
+
+        if (!updated || updated.length === 0) {
+          statusEl.style.color = "#ff6b6b";
+          statusEl.textContent = "Bu kod başqa cihazda indicə istifadə olundu!";
+          triggerShake();
+          entered = "";
+          renderSlots();
+          return;
+        }
+
+        const assignedBalance = Number(record.balance) || 0;
+        statusEl.style.color = "#55ff55";
+        statusEl.textContent = `Kod təsdiqləndi! Balans: ${assignedBalance}`;
+
+        setTimeout(() => {
+          balance = assignedBalance;
+          document.getElementById("balance-val").textContent = balance;
+          document.getElementById("win-banner").textContent = `BALANS YÜKLƏNDİ: ${balance} — UĞURLAR!`;
+          document.getElementById("auth-wrapper").style.display = "none";
+          document.getElementById("slot-game").style.display = "flex";
+        }, 350);
+      } catch (err) {
         statusEl.style.color = "#ff6b6b";
-        statusEl.textContent = "Bu kod artıq istifadə olunub!";
+        statusEl.textContent = "Baza ilə əlaqə xətası baş verdi!";
         triggerShake();
-        entered = "";
-        renderSlots();
-        return;
+      } finally {
+        isCheckingCode = false;
       }
-
-      // Kodu tək istifadəlik kimi işarələ və təyin edilmiş balansı avtomatik yüklə
-      const assignedBalance = issuedCodes[foundIndex].balance;
-      issuedCodes[foundIndex].used = true;
-      saveCodes();
-
-      statusEl.style.color = "#55ff55";
-      statusEl.textContent = `Kod təsdiqləndi! Balans: ${assignedBalance}`;
-
-      setTimeout(() => {
-        balance = assignedBalance;
-        document.getElementById("balance-val").textContent = balance;
-        document.getElementById("win-banner").textContent = `BALANS YÜKLƏNDİ: ${balance} — UĞURLAR!`;
-        document.getElementById("auth-wrapper").style.display = "none";
-        document.getElementById("slot-game").style.display = "flex";
-      }, 350);
     }
 
     function triggerShake() {
@@ -1028,19 +1073,17 @@
 
     renderSlots();
 
-    /* --- ADMİN TƏK İSTİFADƏLİK KOD + BALANS YARATMA --- */
+    /* ================= ADMİN KOD YARATMA (SUPABASE) ================= */
     function generateRandom14Digit() {
       let code = "";
       for (let i = 0; i < 14; i++) {
         code += Math.floor(Math.random() * 10);
       }
-      if (code === MASTER_ADMIN_CODE || issuedCodes.some(x => x.code === code)) {
-        return generateRandom14Digit();
-      }
+      if (code === MASTER_ADMIN_CODE) return generateRandom14Digit();
       return code;
     }
 
-    function createOneTimeCode() {
+    async function createOneTimeCode() {
       const adminPass = document.getElementById("admin-code-input").value.trim();
       const balVal = parseInt(document.getElementById("admin-client-balance").value, 10);
       const fb = document.getElementById("admin-feedback");
@@ -1057,23 +1100,39 @@
         return;
       }
 
-      const newCode = generateRandom14Digit();
-      issuedCodes.unshift({
-        code: newCode,
-        balance: balVal,
-        used: false
-      });
-      saveCodes();
+      if (!isSupabaseConfigured()) {
+        fb.style.color = "#ff6b6b";
+        fb.textContent = "Supabase qoşulmayıb!";
+        return;
+      }
 
-      lastGeneratedCode = newCode;
-      document.getElementById("generated-box").style.display = "block";
-      document.getElementById("generated-code-text").textContent = newCode;
-      document.getElementById("generated-bal-info").textContent = `Avtomatik balans: ${balVal} (1 dəfəlik kod)`;
-      document.getElementById("admin-client-balance").value = "";
+      fb.style.color = "#ffd54f";
+      fb.textContent = "Kod bazada yaradılır...";
 
-      fb.style.color = "#55ff55";
-      fb.textContent = "Yeni tək istifadəlik kod yaradıldı!";
-      renderCodesHistory();
+      try {
+        const newCode = generateRandom14Digit();
+        await sbFetch("voucher_codes", {
+          method: "POST",
+          body: JSON.stringify({
+            code: newCode,
+            balance: balVal,
+            used: false
+          })
+        });
+
+        lastGeneratedCode = newCode;
+        document.getElementById("generated-box").style.display = "block";
+        document.getElementById("generated-code-text").textContent = newCode;
+        document.getElementById("generated-bal-info").textContent = `Avtomatik balans: ${balVal} (Bütün telefonlarda 1 dəfəlik)`;
+        document.getElementById("admin-client-balance").value = "";
+
+        fb.style.color = "#55ff55";
+        fb.textContent = "Kod bazaya yazıldı — istənilən telefonda işləyəcək!";
+        await renderCodesHistory();
+      } catch (err) {
+        fb.style.color = "#ff6b6b";
+        fb.textContent = "Baza xətası: kod yazıla bilmədi!";
+      }
     }
 
     function copyGeneratedCode() {
@@ -1086,21 +1145,31 @@
       fb.textContent = `Kopyalandı: ${lastGeneratedCode}`;
     }
 
-    function renderCodesHistory() {
+    async function renderCodesHistory() {
       const listEl = document.getElementById("codes-list");
-      if (!issuedCodes.length) {
-        listEl.innerHTML = `<div style="color:#aaa;text-align:center;">Hələ müştəri kodu yaradılmayıb</div>`;
+      if (!isSupabaseConfigured()) {
+        listEl.innerHTML = `<div style="color:#aaa;text-align:center;">Supabase qoşulmayıb</div>`;
         return;
       }
-      listEl.innerHTML = issuedCodes.slice(0, 15).map(item => `
-        <div class="code-item-row">
-          <span>${item.code} (Balans: <b>${item.balance}</b>)</span>
-          <span class="${item.used ? "used-tag" : "free-tag"}">${item.used ? "İSTİFADƏ OLUNUB" : "AKTİV"}</span>
-        </div>
-      `).join("");
+
+      try {
+        const rows = await sbFetch("voucher_codes?select=*&order=id.desc&limit=15");
+        if (!rows || !rows.length) {
+          listEl.innerHTML = `<div style="color:#aaa;text-align:center;">Bazadakı kodlar boşdur</div>`;
+          return;
+        }
+        listEl.innerHTML = rows.map(item => `
+          <div class="code-item-row">
+            <span>${item.code} (Balans: <b>${item.balance}</b>)</span>
+            <span class="${item.used ? "used-tag" : "free-tag"}">${item.used ? "İSTİFADƏ OLUNUB" : "AKTİV"}</span>
+          </div>
+        `).join("");
+      } catch (err) {
+        listEl.innerHTML = `<div style="color:#ff6b6b;text-align:center;">Siyahı yüklənmədi</div>`;
+      }
     }
 
-    /* --- MEGA LUCKY 243 SLOT MƏNTİQİ --- */
+    /* ================= MEGA LUCKY 243 SLOT MƏNTİQİ ================= */
     const ALL_BETS = [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 800, 1000];
     let currentBet = 1;
     let quickOffset = 0;
